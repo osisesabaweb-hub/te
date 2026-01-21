@@ -1,0 +1,218 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #000;
+  position: relative;
+}
+
+/* LOGO */
+.logo {
+  position: absolute;
+  top: 11px;
+  width: 50px;
+  z-index: 10;
+}
+
+.logo.left { left: 20px; }
+.logo.right { right: 20px; }
+
+/* HERO */
+.hero {
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  color: white;
+  text-align: center;
+}
+
+/* ANIMASI BACKGROUND + ZOOM */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+  animation: bgZoomFade 16s infinite;
+}
+
+/* overlay */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 1;
+}
+
+/* KEYFRAMES FADE + ZOOM */
+@keyframes bgZoomFade {
+  0% {
+    background-image: url("bg1.jpeg");
+    transform: scale(1);
+    opacity: 1;
+  }
+  20% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  25% {
+    background-image: url("bg2.jpeg");
+    transform: scale(1);
+    opacity: 1;
+  }
+  45% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  50% {
+    background-image: url("bg3.jpeg");
+    transform: scale(1);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  75% {
+    background-image: url("bg4.jpeg");
+    transform: scale(1);
+    opacity: 1;
+  }
+  95% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    background-image: url("bg1.jpeg");
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* CONTENT */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.hero-content h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3rem;
+  color: #fff;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  margin-bottom: 40px;
+}
+
+/* MENU */
+.menu-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 320px;
+  margin: auto;
+}
+
+.menu-card {
+  background: rgba(255,255,255,0.95);
+  color: #000;
+  text-decoration: none;
+  padding: 18px;
+  border-radius: 14px;
+  font-weight: bold;
+  transition: 0.3s ease;
+}
+
+.menu-card:hover {
+  transform: scale(1.05);
+}
+
+/* Responsive untuk semua device */
+
+/* HP kecil (max-width 480px) */
+@media (max-width: 480px) {
+  .logo {
+    width: 40px;
+  }
+
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+    margin-bottom: 20px;
+  }
+
+  .menu-vertical {
+    max-width: 90%;
+    gap: 12px;
+  }
+
+  .menu-card {
+    padding: 12px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Tablet / Medium Device (max-width 768px) */
+@media (max-width: 768px) {
+  .logo {
+    width: 50px;
+  }
+
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero-content p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+  }
+
+  .menu-vertical {
+    max-width: 250px;
+    gap: 15px;
+  }
+
+  .menu-card {
+    padding: 14px;
+    font-size: 1rem;
+  }
+}
+
+/* Desktop kecil (max-width 1024px) */
+@media (max-width: 1024px) {
+  .logo {
+    width: 55px;
+  }
+
+  .hero-content h1 {
+    font-size: 2.8rem;
+  }
+
+  .hero-content p {
+    font-size: 1.15rem;
+    margin-bottom: 35px;
+  }
+
+  .menu-vertical {
+    max-width: 300px;
+    gap: 16px;
+  }
+
+  .menu-card {
+    padding: 16px;
+    font-size: 1rem;
+  }
+}
